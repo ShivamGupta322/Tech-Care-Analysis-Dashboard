@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tech.Care Healthcare Dashboard - Patient management and diagnosis tracking system">
+  <title>Tech.Care - Healthcare Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="header" id="main-header">
+    <div class="header__logo">
+      <img src="assets/TestLogo.svg" alt="Tech.Care" class="header__logo-icon">
+    </div>
+    <nav class="header__nav" id="main-nav">
+      <a href="#" class="header__nav-link">
+        <img src="assets/home_FILL0_wght300_GRAD0_opsz24.svg" alt="" class="nav-icon">
+        Overview
+      </a>
+      <a href="#" class="header__nav-link header__nav-link--active">
+        <img src="assets/group_FILL0_wght300_GRAD0_opsz24.svg" alt="" class="nav-icon">
+        Patients
+      </a>
+      <a href="#" class="header__nav-link">
+        <img src="assets/calendar_today_FILL0_wght300_GRAD0_opsz24.svg" alt="" class="nav-icon">
+        Schedule
+      </a>
+      <a href="#" class="header__nav-link">
+        <img src="assets/chat_bubble_FILL0_wght300_GRAD0_opsz24.svg" alt="" class="nav-icon">
+        Message
+      </a>
+      <a href="#" class="header__nav-link">
+        <img src="assets/credit_card_FILL0_wght300_GRAD0_opsz24.svg" alt="" class="nav-icon">
+        Transactions
+      </a>
+    </nav>
+    <div class="header__profile" id="doctor-profile">
+      <img src="assets/senior-woman-doctor-and-portrait-smile-for-health-2023-11-27-05-18-16-utc.png" alt="Dr. Jose Simmons" class="header__profile-img" id="doctor-avatar">
+      <div class="header__profile-info">
+        <span class="header__profile-name">Dr. Jose Simmons</span>
+        <span class="header__profile-role">General Practitioner</span>
+      </div>
+      <div class="header__profile-divider"></div>
+      <button class="header__icon-btn" id="settings-btn" aria-label="Settings">
+        <img src="assets/settings_FILL0_wght300_GRAD0_opsz24.svg" alt="" width="20" height="20">
+      </button>
+      <button class="header__icon-btn" id="more-btn" aria-label="More options">
+        <img src="assets/more_vert_FILL0_wght300_GRAD0_opsz24.svg" alt="" width="4" height="18">
+      </button>
+    </div>
+  </header>
+
+  <main class="dashboard" id="dashboard">
+
+    <aside class="patients-sidebar" id="patients-sidebar">
+      <div class="patients-sidebar__header">
+        <h2 class="patients-sidebar__title">Patients</h2>
+        <button class="patients-sidebar__search-btn" id="search-btn" aria-label="Search patients">
+          <img src="assets/search_FILL0_wght300_GRAD0_opsz24.svg" alt="" width="18" height="18">
+        </button>
+      </div>
+      <div class="patients-sidebar__list" id="patients-list">
+        <div class="loading-spinner" id="patients-loading">
+          <div class="spinner"></div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="main-content" id="main-content">
+      <div class="card diagnosis-history" id="diagnosis-history">
+        <h2 class="card__title">Diagnosis History</h2>
+
+        <div class="bp-chart-container" id="bp-chart-container">
+          <div class="bp-chart__header">
+            <h3 class="bp-chart__title">Blood Pressure</h3>
+            <div class="bp-chart__period-selector">
+              <span id="bp-period-text">Last 6 months</span>
+              <img src="assets/expand_more_FILL0_wght300_GRAD0_opsz24.svg" alt="" width="11" height="6">
+            </div>
+          </div>
+          <div class="bp-chart__body">
+            <div class="bp-chart__canvas-wrap">
+              <canvas id="bp-chart"></canvas>
+            </div>
+            <div class="bp-chart__legend">
+              <div class="bp-chart__legend-item">
+                <span class="bp-chart__legend-dot bp-chart__legend-dot--systolic"></span>
+                <span class="bp-chart__legend-label">Systolic</span>
+              </div>
+              <div class="bp-chart__legend-value" id="systolic-value">--</div>
+              <div class="bp-chart__legend-level" id="systolic-level">
+                <img src="assets/ArrowUp.svg" alt="" class="level-arrow" width="10" height="5">
+                <span id="systolic-level-text">--</span>
+              </div>
+              <div class="bp-chart__legend-divider"></div>
+              <div class="bp-chart__legend-item">
+                <span class="bp-chart__legend-dot bp-chart__legend-dot--diastolic"></span>
+                <span class="bp-chart__legend-label">Diastolic</span>
+              </div>
+              <div class="bp-chart__legend-value" id="diastolic-value">--</div>
+              <div class="bp-chart__legend-level" id="diastolic-level">
+                <img src="assets/ArrowDown.svg" alt="" class="level-arrow" width="10" height="5">
+                <span id="diastolic-level-text">--</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vitals-cards" id="vitals-cards">
+          <div class="vital-card vital-card--respiratory" id="respiratory-card">
+            <div class="vital-card__icon-wrap">
+              <img src="assets/respiratory rate.svg" alt="Respiratory Rate" class="vital-card__icon">
+            </div>
+            <span class="vital-card__label">Respiratory Rate</span>
+            <span class="vital-card__value" id="respiratory-value">-- bpm</span>
+            <span class="vital-card__status" id="respiratory-status">--</span>
+          </div>
+          <div class="vital-card vital-card--temperature" id="temperature-card">
+            <div class="vital-card__icon-wrap">
+              <img src="assets/temperature.svg" alt="Temperature" class="vital-card__icon">
+            </div>
+            <span class="vital-card__label">Temperature</span>
+            <span class="vital-card__value" id="temperature-value">--°F</span>
+            <span class="vital-card__status" id="temperature-status">--</span>
+          </div>
+          <div class="vital-card vital-card--heartrate" id="heartrate-card">
+            <div class="vital-card__icon-wrap">
+              <img src="assets/HeartBPM.svg" alt="Heart Rate" class="vital-card__icon">
+            </div>
+            <span class="vital-card__label">Heart Rate</span>
+            <span class="vital-card__value" id="heartrate-value">-- bpm</span>
+            <span class="vital-card__status vital-card__status--lower" id="heartrate-status">
+              <img src="assets/ArrowDown.svg" alt="" class="level-arrow" width="10" height="5">
+              <span id="heartrate-status-text">--</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card diagnostic-list" id="diagnostic-list-section">
+        <h2 class="card__title">Diagnostic List</h2>
+        <div class="diagnostic-list__table-wrap">
+          <table class="diagnostic-list__table" id="diagnostic-table">
+            <thead>
+              <tr>
+                <th>Problem/Diagnosis</th>
+                <th>Description</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="diagnostic-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <aside class="patient-profile" id="patient-profile">
+      <div class="card profile-card" id="profile-card">
+        <div class="profile-card__avatar-wrap">
+          <img src="" alt="Patient" class="profile-card__avatar" id="patient-avatar">
+        </div>
+        <h2 class="profile-card__name" id="patient-name">--</h2>
+
+        <div class="profile-card__details">
+          <div class="profile-card__detail-row" id="detail-dob">
+            <div class="profile-card__detail-icon">
+              <img src="assets/BirthIcon.svg" alt="" width="42" height="42">
+            </div>
+            <div class="profile-card__detail-text">
+              <span class="profile-card__detail-label">Date Of Birth</span>
+              <span class="profile-card__detail-value" id="patient-dob">--</span>
+            </div>
+          </div>
+          <div class="profile-card__detail-row" id="detail-gender">
+            <div class="profile-card__detail-icon">
+              <img src="assets/FemaleIcon.svg" alt="" width="42" height="42" id="gender-icon">
+            </div>
+            <div class="profile-card__detail-text">
+              <span class="profile-card__detail-label">Gender</span>
+              <span class="profile-card__detail-value" id="patient-gender">--</span>
+            </div>
+          </div>
+          <div class="profile-card__detail-row" id="detail-phone">
+            <div class="profile-card__detail-icon">
+              <img src="assets/PhoneIcon.svg" alt="" width="42" height="42">
+            </div>
+            <div class="profile-card__detail-text">
+              <span class="profile-card__detail-label">Contact Info.</span>
+              <span class="profile-card__detail-value" id="patient-phone">--</span>
+            </div>
+          </div>
+          <div class="profile-card__detail-row" id="detail-emergency">
+            <div class="profile-card__detail-icon">
+              <img src="assets/PhoneIcon.svg" alt="" width="42" height="42">
+            </div>
+            <div class="profile-card__detail-text">
+              <span class="profile-card__detail-label">Emergency Contacts</span>
+              <span class="profile-card__detail-value" id="patient-emergency">--</span>
+            </div>
+          </div>
+          <div class="profile-card__detail-row" id="detail-insurance">
+            <div class="profile-card__detail-icon">
+              <img src="assets/InsuranceIcon.svg" alt="" width="42" height="42">
+            </div>
+            <div class="profile-card__detail-text">
+              <span class="profile-card__detail-label">Insurance Provider</span>
+              <span class="profile-card__detail-value" id="patient-insurance">--</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="profile-card__show-all-btn" id="show-all-btn">Show All Information</button>
+      </div>
+
+      <div class="card lab-results" id="lab-results-section">
+        <h2 class="card__title">Lab Results</h2>
+        <ul class="lab-results__list" id="lab-results-list"></ul>
+      </div>
+    </aside>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1"></script>
+  <script src="app.js"></script>
+</body>
+</html>
